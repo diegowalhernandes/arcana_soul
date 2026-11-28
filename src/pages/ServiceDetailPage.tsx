@@ -4,6 +4,7 @@ import { useService } from '../hooks/useCatalog.ts'
 import { usePageMeta } from '../hooks/usePageMeta.ts'
 import { useI18n } from '../i18n/useI18n.ts'
 import { fill } from '../lib/text.ts'
+import { NatalChartPanel } from '../components/natal/NatalChartPanel.tsx'
 import { Breadcrumb } from '../components/ui/Breadcrumb.tsx'
 import { Button } from '../components/ui/Button.tsx'
 import { Container } from '../components/ui/Container.tsx'
@@ -68,6 +69,7 @@ export function ServiceDetailPage() {
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
               {copy?.summary ?? messages.services.missingCopy}
             </p>
+            {service.id === 'natal' ? <NatalChartPanel serviceSlug={service.slug} /> : null}
             <div className="mt-8 space-y-4 text-base leading-relaxed text-ink-soft sm:text-lg">
               {(copy?.description ?? [messages.services.missingCopy]).map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
