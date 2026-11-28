@@ -1,15 +1,11 @@
 import { Link } from 'react-router'
 import { lookup } from '../../content/lookup.ts'
 import { useI18n } from '../../i18n/useI18n.ts'
-import { formatMoney, priceFor } from '../../lib/money.ts'
-import { useCurrency } from '../../preferences/useCurrency.ts'
 import type { Service } from '../../types/catalog.ts'
 
 export function ServiceCard({ service }: { service: Service }) {
-  const { locale, messages } = useI18n()
-  const { currency } = useCurrency()
+  const { messages } = useI18n()
   const copy = lookup(messages.services.items, service.id)
-  const amount = priceFor(service, currency)
   const modalities = service.modalities.map((item) => messages.modalities[item]).join(' · ')
 
   return (
@@ -22,18 +18,10 @@ export function ServiceCard({ service }: { service: Service }) {
       </p>
       <h3 className="mt-4 text-4xl text-ink">{copy?.title ?? service.slug}</h3>
       <p className="mt-4 flex-1 leading-relaxed text-ink-soft">{copy?.summary ?? messages.services.missingCopy}</p>
-      <p className="mt-6 text-sm text-ink-soft">
-        {service.durationMinutes} min · {modalities}
-      </p>
-      <div className="mt-5 flex items-end justify-between gap-4 border-t border-line pt-5">
-        <div>
-          {amount === null ? (
-            <p className="text-sm text-ink-soft">{messages.currency.missing}</p>
-          ) : (
-            <p className="font-serif text-3xl leading-none text-ink">{formatMoney(amount, currency, locale)}</p>
-          )}
-          <p className="mt-2 text-[11px] tracking-[0.14em] text-plum uppercase">{messages.currency.illustrative}</p>
-        </div>
+      <div className="mt-6 flex items-center justify-between gap-4 border-t border-line pt-5">
+        <p className="text-sm text-ink-soft">
+          {service.durationMinutes} min · {modalities}
+        </p>
         <span className="text-sm text-plum group-hover:underline">{messages.cta.details}</span>
       </div>
     </Link>

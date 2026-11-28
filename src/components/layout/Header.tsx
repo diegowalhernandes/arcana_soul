@@ -6,7 +6,7 @@ import { useI18n } from '../../i18n/useI18n.ts'
 import { useLockBody } from '../../hooks/useLockBody.ts'
 import { Mark } from '../visual/Mark.tsx'
 import { Button } from '../ui/Button.tsx'
-import { CurrencySwitcher, LanguageSwitcher } from './Switchers.tsx'
+import { LanguageSwitcher } from './Switchers.tsx'
 
 const LINKS = [
   { to: '/sobre', key: 'about' },
@@ -118,9 +118,6 @@ export function Header() {
           <div className="hidden sm:block">
             <LanguageSwitcher tone={tone} />
           </div>
-          <div className="hidden lg:block">
-            <CurrencySwitcher tone={tone} />
-          </div>
           <Button to="/agendamento" variant={solid ? 'primary' : 'inverse'} className="hidden lg:inline-flex">
             {messages.cta.book}
           </Button>
@@ -164,7 +161,6 @@ export function Header() {
           </nav>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <LanguageSwitcher tone="dark" />
-            <CurrencySwitcher tone="dark" />
           </div>
         </div>
       ) : null}

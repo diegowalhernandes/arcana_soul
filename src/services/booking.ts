@@ -1,6 +1,6 @@
 import { siteConfig } from '../config/site.ts'
 import type { AvailabilityQuery, BookingInput, BookingReceipt, TimeSlot } from '../types/booking.ts'
-import { isCurrencyCode, isModality } from '../types/catalog.ts'
+import { isModality } from '../types/catalog.ts'
 import { delay } from './delay.ts'
 import { ApiError, apiFetch } from './http.ts'
 
@@ -55,9 +55,7 @@ function isReceipt(value: unknown): value is BookingReceipt {
     typeof record.date === 'string' &&
     typeof record.time === 'string' &&
     typeof record.name === 'string' &&
-    typeof record.email === 'string' &&
-    isCurrencyCode(String(record.currency)) &&
-    typeof record.amount === 'number'
+    typeof record.email === 'string'
   )
 }
 
@@ -89,8 +87,6 @@ export const bookingService: BookingPort = {
         time: input.time,
         name: input.name,
         email: input.email,
-        currency: input.currency,
-        amount: input.amount,
       }
     }
 

@@ -1,17 +1,7 @@
-import { isCurrencyCode, type CurrencyCode } from '../types/catalog.ts'
 import { isLocale, type Locale } from '../types/locale.ts'
 
 function read(value: unknown): string {
   return typeof value === 'string' ? value.trim() : ''
-}
-
-function parseCurrencies(value: string): CurrencyCode[] {
-  const found = value
-    .split(',')
-    .map((item) => item.trim().toUpperCase())
-    .filter(isCurrencyCode)
-  const unique = [...new Set(found)]
-  return unique.length > 0 ? unique : ['BRL', 'USD']
 }
 
 function httpUrl(value: string): string {
@@ -53,7 +43,6 @@ export const siteConfig = {
   email: emailAddress(read(import.meta.env.VITE_CONTACT_EMAIL)),
   whatsappE164: whatsappNumber(read(import.meta.env.VITE_WHATSAPP_E164)),
   instagramUrl: httpUrl(read(import.meta.env.VITE_INSTAGRAM_URL)),
-  currencies: parseCurrencies(read(import.meta.env.VITE_PRICE_CURRENCIES)),
   apiBaseUrl: read(import.meta.env.VITE_API_BASE_URL).replace(/\/$/, ''),
 }
 

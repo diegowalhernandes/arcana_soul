@@ -11,9 +11,9 @@ export function FeaturedServices() {
   const catalog = useServiceList()
   const services =
     catalog.status === 'success'
-      ? catalog.data.filter((service) => service.featured).slice(0, 3)
+      ? catalog.data.filter((service) => service.featured)
       : []
-  const visible = services.length > 0 ? services : catalog.data?.slice(0, 3) ?? []
+  const visible = services.length > 0 ? services : catalog.data ?? []
 
   return (
     <section className="bg-parchment/70 py-20 sm:py-28" aria-labelledby="leituras">
@@ -40,7 +40,7 @@ export function FeaturedServices() {
             />
           ) : null}
           {catalog.status === 'success' ? (
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {visible.map((service) => (
                 <ServiceCard key={service.id} service={service} />
               ))}

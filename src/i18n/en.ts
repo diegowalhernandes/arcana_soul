@@ -11,12 +11,6 @@ export const en: Messages = {
     pt: 'PT',
     en: 'EN',
   },
-  currency: {
-    label: 'Currency',
-    illustrative: 'Illustrative price',
-    independent: 'Each currency has its own listed price. There is no automatic conversion.',
-    missing: 'No price is listed in this currency.',
-  },
   nav: {
     home: 'Home',
     about: 'About',
@@ -45,21 +39,21 @@ export const en: Messages = {
     open: 'Open',
   },
   footer: {
-    tagline: 'Individual consultations in tarot, Lenormand and cartomancy.',
+    tagline: 'Individual consultations in tarot, Lenormand, cartomancy, natal chart and numerology.',
     explore: 'Explore',
     legal: 'Policies',
     rights: 'Arcana Soul. An institutional presence still in progress.',
-    provisional: 'Biography, testimonials, prices, scheduling and legal text in this version are provisional.',
+    provisional: 'Biography, testimonials, scheduling and legal text in this version are provisional.',
   },
   meta: {
-    homeTitle: 'Arcana Soul · Tarot, Lenormand and cartomancy',
+    homeTitle: 'Arcana Soul · Tarot, natal chart and numerology',
     homeDescription:
-      'Individual tarot, Lenormand and cartomancy consultations, online or in person, for clients in Brazil and abroad.',
+      'Individual consultations in tarot, Lenormand, cartomancy, natal chart and numerology, online or in person, for clients in Brazil and abroad.',
     aboutTitle: 'About · Arcana Soul',
     aboutDescription: 'A provisional space for the story, method and session format of Arcana Soul.',
     servicesTitle: 'Services · Arcana Soul',
     servicesDescription:
-      'A catalog of tarot, Lenormand, cartomancy and shorter readings, with duration and illustrative prices.',
+      'A catalog of tarot, Lenormand, cartomancy, natal chart, numerology and shorter readings.',
     serviceTitle: '{service} · Arcana Soul',
     serviceDescription: '{summary}',
     bookingTitle: 'Demonstration booking · Arcana Soul',
@@ -79,20 +73,20 @@ export const en: Messages = {
     eyebrow: 'Individual consultations',
     title: 'A calm reading',
     emphasis: 'for a real question.',
-    lede: 'Tarot, Lenormand and cartomancy in private sessions, online or in person, for clients in Brazil and abroad.',
+    lede: 'Tarot, Lenormand, cartomancy, natal chart and numerology in private sessions, online or in person, for clients in Brazil and abroad.',
     note: 'A reading is a space for reflection. It does not replace medical, legal or financial care, and it promises no outcome.',
     facts: ['Individual sessions', 'Online and in person', 'Brazil and abroad', 'Portuguese and English'],
   },
   featured: {
     eyebrow: 'Readings',
-    title: 'Three ways in.',
-    lede: 'The shorter formats live in the full catalog, with the same clarity of duration and modality.',
+    title: 'Five ways in.',
+    lede: 'Tarot, Lenormand, cartomancy, a natal chart and numerology. The shorter formats stay in the full catalog.',
   },
   practice: {
     eyebrow: 'The practice',
     title: 'Listening, symbol and method.',
     paragraphs: [
-      'Arcana Soul brings three reading languages into individual consultations. The cards organize the conversation. They do not deliver a verdict.',
+      'Arcana Soul brings cards, a natal chart and numerology into individual consultations. Each language organizes the conversation. None of them delivers a verdict.',
       'The practitioner’s own story stays out until she writes it. This site does not invent a biography, credentials or years of practice.',
     ],
     portraitPending: 'Portrait to be published',
@@ -106,7 +100,7 @@ export const en: Messages = {
     steps: [
       {
         title: 'Choose the reading',
-        text: 'See duration, modality and price. Amounts are listed per currency and, for now, are illustrative.',
+        text: 'See the duration and modality of each reading before you choose a time.',
       },
       {
         title: 'Indicate a time',
@@ -162,11 +156,6 @@ export const en: Messages = {
           'Not necessarily. The interface is in Portuguese and English. The spoken language of a session will be agreed once a real calendar exists.',
       },
       {
-        question: 'Why is there more than one currency?',
-        answer:
-          'Each price is listed separately. The site does not convert exchange rates. Current amounts are illustrative and must be confirmed before publication.',
-      },
-      {
         question: 'Does a reading guarantee an outcome?',
         answer:
           'No. It is an interpretive, reflective practice. There is no guarantee of accuracy, outcome or a correct decision.',
@@ -200,14 +189,14 @@ export const en: Messages = {
       {
         heading: 'Proposed method',
         paragraphs: [
-          'The suggested shape has four moments: define the question, choose the reading system, move through the cards and close with a spoken synthesis.',
+          'The suggested shape has four moments: define the question, choose the language, move through what it shows and close with a spoken synthesis.',
           'This outline is an editorial proposal. It can be adjusted before publication.',
         ],
       },
       {
         heading: 'During the session',
         paragraphs: [
-          'Each service lists its own length. You do not need to know the cards. Arrive with a specific theme or with a question that is still wide.',
+          'Each service lists its own length. You do not need to know the cards, the chart or the numbers. Arrive with a specific theme or with a question that is still wide.',
           'Online, a quiet place and a way to take notes help. Camera use belongs to the real booking.',
         ],
       },
@@ -222,20 +211,24 @@ export const en: Messages = {
   },
   services: {
     eyebrow: 'Services',
-    title: 'Three languages and two shorter formats.',
-    lede: 'Choose by theme and by the time you have. Each page lists modality, duration and illustrative prices, entered per currency.',
-    notice: 'Illustrative prices. The site does not convert currency and does not confirm payment.',
+    title: 'Cards, natal chart and numerology.',
+    lede: 'Choose by theme and by the time you have. Each page lists modality and duration.',
+    notice: 'Booking in this version is still a demonstration. No time is confirmed.',
     filters: {
       all: 'All',
       tarot: 'Tarot',
       lenormand: 'Lenormand',
       cartomancy: 'Cartomancy',
+      astrology: 'Natal chart',
+      numerology: 'Numerology',
       complementary: 'Complementary',
     },
     categories: {
       tarot: 'Tarot',
       lenormand: 'Lenormand',
       cartomancy: 'Cartomancy',
+      astrology: 'Astrology',
+      numerology: 'Numerology',
       complementary: 'Complementary',
     },
     duration: 'Duration',
@@ -312,6 +305,36 @@ export const en: Messages = {
         includes: ['One bounded question', 'A short reading', 'A spoken response, without extra threads'],
         forWhom: 'For a specific doubt, not for a high-stakes decision.',
       },
+      natal: {
+        title: 'Natal chart',
+        summary: 'A conversation about the birth chart, from the date, time and place.',
+        description: [
+          'The natal chart enters as a language of positions and aspects. The session organizes themes from your story and from the present, without turning the chart into a closed prediction.',
+          'For the reading, you share your birth date, time and city. If the time is approximate or unknown, that is said at the start and the conversation adjusts to that limit.',
+        ],
+        includes: [
+          'Gathering the birth data',
+          'A reading of the main axes within the listed time',
+          'Room to relate the chart to your question',
+          'A closing synthesis, with no automatic written report',
+        ],
+        forWhom: 'For someone who wants to look at the chart as symbol and context, not as a verdict.',
+      },
+      numerology: {
+        title: 'Numerology',
+        summary: 'A reading of the name and birth date as a numerical language.',
+        description: [
+          'Numerology uses the name and the birth date to comment on cycles, emphases and a frame for the question you bring.',
+          'The numbers organize the conversation. They do not measure fate or guarantee a path.',
+        ],
+        includes: [
+          'Full name and birth date',
+          'A reading of the main numbers within the listed time',
+          'A conversation about what makes sense for your question',
+          'A closing synthesis, with no automatic written report',
+        ],
+        forWhom: 'For someone who prefers a numerical language, alongside the cards or the chart.',
+      },
     },
   },
   modalities: {
@@ -348,7 +371,6 @@ export const en: Messages = {
       email: 'Email',
       phone: 'Phone',
       notes: 'Notes',
-      price: 'Illustrative price',
     },
     emptyNotes: 'No notes.',
     choose: 'Select',
@@ -357,9 +379,8 @@ export const en: Messages = {
     sending: 'Saving the demonstration…',
     successTitle: 'Flow completed as a demonstration',
     successBody:
-      'Nothing was written to a calendar and no amount was charged. The reference below is visual only.',
+      'Nothing was written to a calendar. The reference below is visual only.',
     protocol: 'Demonstration reference',
-    noPayment: 'No payment taken.',
     errors: {
       service: 'Choose a reading.',
       modality: 'Choose a modality.',
@@ -369,7 +390,6 @@ export const en: Messages = {
       email: 'Enter a valid email.',
       phone: 'Enter a phone number with at least 8 digits.',
       notes: 'Use up to 800 characters.',
-      price: 'This reading has no price in the selected currency.',
       generic: 'The demonstration could not be completed. Try again.',
     },
     placeholders: {
@@ -509,7 +529,7 @@ export const en: Messages = {
             heading: 'What does not happen yet',
             paragraphs: [
               'There is no database, payment, authentication or form delivery to a server until the API is configured.',
-              'Language and currency preferences may be saved in this browser, in local storage, so they survive a reload.',
+              'The language preference may be saved in this browser, in local storage, so it survives a reload.',
             ],
           },
           {
@@ -523,13 +543,13 @@ export const en: Messages = {
       },
       termos: {
         title: 'Terms of use',
-        description: 'A draft about the nature of the site, the readings and the illustrative prices.',
+        description: 'A draft about the nature of the site and the readings.',
         sections: [
           {
             heading: 'Nature of the site',
             paragraphs: [
               'Arcana Soul presents a practice of individual readings. The institutional content of this version is still being built.',
-              'Nothing here is a closed offer until prices, the calendar and the legal texts are confirmed.',
+              'Nothing here is a closed offer until the calendar and the legal texts are confirmed.',
             ],
           },
           {
@@ -540,9 +560,9 @@ export const en: Messages = {
             ],
           },
           {
-            heading: 'Prices, calendar and ownership of the texts',
+            heading: 'Calendar and ownership of the texts',
             paragraphs: [
-              'Displayed amounts are illustrative and independent per currency. The time grid is simulated.',
+              'The time grid in this version is simulated.',
               'Provisional texts should be replaced by the author’s material and by legal review before launch.',
             ],
           },
@@ -561,7 +581,7 @@ export const en: Messages = {
           {
             heading: 'A rule still open',
             paragraphs: [
-              'The real policy should define notice periods, rescheduling, missed sessions and any retained amount. Those figures were not invented here.',
+              'The real policy should define notice periods, rescheduling and missed sessions. Those rules were not invented here.',
               'When they exist, they need to be written clearly and reviewed legally.',
             ],
           },

@@ -5,11 +5,9 @@ import { lookup } from '../../content/lookup.ts'
 import { useAsync } from '../../hooks/useAsync.ts'
 import { useI18n } from '../../i18n/useI18n.ts'
 import { formatDate, parseISODate, toISODate, upcomingDates } from '../../lib/dates.ts'
-import { formatMoney, priceFor } from '../../lib/money.ts'
 import { cn } from '../../lib/cn.ts'
 import { fill } from '../../lib/text.ts'
 import { digitCount, isEmail } from '../../lib/validation.ts'
-import { useCurrency } from '../../preferences/useCurrency.ts'
 import type { BookingReceipt } from '../../types/booking.ts'
 import type { Modality, Service } from '../../types/catalog.ts'
 import { Button } from '../ui/Button.tsx'
@@ -57,7 +55,6 @@ function describedBy(id: string, hint: boolean, error?: string) {
 
 export function BookingWizard({ services }: { services: Service[] }) {
   const { locale, messages } = useI18n()
-  const { currency } = useCurrency()
   const [params] = useSearchParams()
   const requestedSlug = params.get('servico') ?? ''
   const [step, setStep] = useState(0)
@@ -70,7 +67,6 @@ export function BookingWizard({ services }: { services: Service[] }) {
   const copy = messages.booking
   const days = upcomingDates(14)
   const selected = services.find((service) => service.id === draft.serviceId) ?? null
-  const amount = selected ? priceFor(selected, currency) : null
   const availability = useAsync(selected && draft.date ? `${selected.id}:${draft.date}` : '', () =>
     bookingService.getAvailability({ serviceId: selected?.id ?? '', date: draft.date }),
   )
@@ -94,7 +90,6 @@ export function BookingWizard({ services }: { services: Service[] }) {
     if (currentStep === 0) {
       if (!selected) next.service = copy.errors.service
       if (selected && !draft.modality) next.modality = copy.errors.modality
-      if (selected && amount === null) next.price = copy.errors.price
     }
     if (currentStep === 1) {
       if (!draft.date) next.date = copy.errors.date
@@ -116,7 +111,7 @@ export function BookingWizard({ services }: { services: Service[] }) {
   }
 
   async function submit() {
-    if (!selected || !draft.modality || amount === null) return
+    if (!selected || !draft.modality) return
     const next = validate(2)
     setErrors(next)
     if (Object.keys(next).length > 0) {
@@ -135,8 +130,6 @@ export function BookingWizard({ services }: { services: Service[] }) {
         email: draft.email.trim(),
         phone: draft.phone.trim(),
         notes: draft.notes.trim(),
-        currency,
-        amount,
       })
       setReceipt(result)
     } catch {
@@ -160,10 +153,6 @@ export function BookingWizard({ services }: { services: Service[] }) {
           <div>
             <dt className="text-xs tracking-[0.14em] text-gold uppercase">{copy.protocol}</dt>
             <dd className="mt-1 font-serif text-3xl text-ink">{receipt.protocol}</dd>
-          </div>
-          <div>
-            <dt className="text-xs tracking-[0.14em] text-gold uppercase">{copy.noPayment}</dt>
-            <dd className="mt-1 text-ink">{formatMoney(receipt.amount, receipt.currency, locale)}</dd>
           </div>
           <div>
             <dt className="text-xs tracking-[0.14em] text-gold uppercase">{copy.rows.service}</dt>
@@ -262,7 +251,6 @@ export function BookingWizard({ services }: { services: Service[] }) {
                 ))}
               </div>
               {errors.modality ? <p className="mt-3 text-sm text-danger">{errors.modality}</p> : null}
-              {errors.price ? <p className="mt-3 text-sm text-danger">{errors.price}</p> : null}
             </fieldset>
           ) : null}
         </div>
@@ -416,7 +404,6 @@ export function BookingWizard({ services }: { services: Service[] }) {
               [copy.rows.email, draft.email],
               [copy.rows.phone, draft.phone],
               [copy.rows.notes, draft.notes.trim() || copy.emptyNotes],
-              [copy.rows.price, amount === null ? messages.currency.missing : formatMoney(amount, currency, locale)],
             ].map(([label, value]) => (
               <div key={label} className="grid gap-1 py-4 sm:grid-cols-[180px_1fr]">
                 <dt className="text-sm text-ink-soft">{label}</dt>

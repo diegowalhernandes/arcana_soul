@@ -3,19 +3,15 @@ import { lookup } from '../content/lookup.ts'
 import { useService } from '../hooks/useCatalog.ts'
 import { usePageMeta } from '../hooks/usePageMeta.ts'
 import { useI18n } from '../i18n/useI18n.ts'
-import { formatMoney, priceFor } from '../lib/money.ts'
 import { fill } from '../lib/text.ts'
-import { useCurrency } from '../preferences/useCurrency.ts'
 import { Breadcrumb } from '../components/ui/Breadcrumb.tsx'
 import { Button } from '../components/ui/Button.tsx'
 import { Container } from '../components/ui/Container.tsx'
-import { CurrencySwitcher } from '../components/layout/Switchers.tsx'
 import { ErrorBlock, LoadingBlock } from '../components/ui/StateMessage.tsx'
 
 export function ServiceDetailPage() {
   const { slug } = useParams()
-  const { locale, messages } = useI18n()
-  const { currency } = useCurrency()
+  const { messages } = useI18n()
   const result = useService(slug)
   const service = result.status === 'success' ? result.data : null
   const copy = service ? lookup(messages.services.items, service.id) : undefined
@@ -97,14 +93,7 @@ export function ServiceDetailPage() {
             ) : null}
           </article>
           <aside className="h-fit border border-line bg-parchment p-6 lg:sticky lg:top-28">
-            <CurrencySwitcher tone="dark" />
-            <p className="mt-4 text-xs tracking-[0.16em] text-plum uppercase">{messages.currency.illustrative}</p>
-            {priceFor(service, currency) === null ? (
-              <p className="mt-3 text-base leading-relaxed text-ink-soft">{messages.currency.missing}</p>
-            ) : (
-              <p className="mt-2 font-serif text-5xl text-ink">{formatMoney(priceFor(service, currency) ?? 0, currency, locale)}</p>
-            )}
-            <dl className="mt-6 space-y-3 text-sm">
+            <dl className="space-y-3 text-sm">
               <div className="flex justify-between gap-4 border-t border-line pt-3">
                 <dt className="text-ink-soft">{messages.services.duration}</dt>
                 <dd>{service.durationMinutes} min</dd>
@@ -114,7 +103,6 @@ export function ServiceDetailPage() {
                 <dd className="text-right">{service.modalities.map((item) => messages.modalities[item]).join(' · ')}</dd>
               </div>
             </dl>
-            <p className="mt-4 text-sm leading-relaxed text-ink-soft">{messages.currency.independent}</p>
             <Button to={`/agendamento?servico=${service.slug}`} className="mt-6 w-full">
               {messages.services.bookThis}
             </Button>

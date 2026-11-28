@@ -37,12 +37,9 @@ Copie `.env.example` para `.env` apenas se quiser alterar os padrões. O projeto
 | `VITE_CONTACT_EMAIL` | E-mail do botão de contato |
 | `VITE_WHATSAPP_E164` | Número com DDI, só dígitos |
 | `VITE_INSTAGRAM_URL` | URL `https` do perfil |
-| `VITE_PRICE_CURRENCIES` | Moedas exibidas, separadas por vírgula |
 | `VITE_API_BASE_URL` | Base da API futura. Vazio usa os adaptadores locais |
 
 Não coloque segredos, chaves ou tokens no frontend. Variáveis `VITE_` ficam visíveis no navegador.
-
-Os preços de real e dólar são cadastrados separadamente em `src/data/services.ts`. O site não converte câmbio.
 
 ## Rotas
 
@@ -58,9 +55,9 @@ O idioma não muda a URL. A preferência fica neste navegador.
 
 ## O que é real e o que é demonstração
 
-- Catálogo, páginas, idioma, moeda, validação e navegação funcionam no navegador.
+- Catálogo, páginas, idioma, validação e navegação funcionam no navegador.
 - Horários, protocolo de reserva e envio do formulário são simulados. Nada é gravado e nenhum pagamento ocorre.
-- Biografia, depoimentos, preços e políticas estão marcados como provisórios. Não há depoimento, credencial ou garantia de resultado inventados.
+- Biografia, depoimentos e políticas estão marcados como provisórios. Não há depoimento, credencial ou garantia de resultado inventados.
 - Blog e políticas usam `noindex` enquanto forem rascunho.
 
 ## Arquitetura
@@ -73,11 +70,11 @@ A interface fala com portas em `src/services` (`catalogService`, `bookingService
 - `POST /bookings`
 - `POST /contact`
 
-Os textos ficam em `src/i18n`. Os fatos do catálogo (duração, modalidade, preço, slug) ficam nos dados. Trocar o idioma não exige duplicar o catálogo.
+Os textos ficam em `src/i18n`. Os fatos do catálogo (duração, modalidade e slug) ficam nos dados. Trocar o idioma não exige duplicar o catálogo.
 
 ## Antes de publicar
 
 - Substituir a história da profissional, o retrato e os depoimentos autorizados.
-- Confirmar preços, moedas, canais e o idioma falado nos atendimentos.
+- Confirmar canais e o idioma falado nos atendimentos.
 - Revisar juridicamente privacidade, termos e cancelamento.
-- Ligar agenda e pagamento na API, sem implementar cobrança no frontend.
+- Ligar a agenda na API.

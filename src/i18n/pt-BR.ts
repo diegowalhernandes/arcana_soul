@@ -9,12 +9,6 @@ export const ptBR = {
     pt: 'PT',
     en: 'EN',
   },
-  currency: {
-    label: 'Moeda',
-    illustrative: 'Valor ilustrativo',
-    independent: 'Cada moeda tem um preço cadastrado. Não há conversão automática.',
-    missing: 'Valor não cadastrado nesta moeda.',
-  },
   nav: {
     home: 'Início',
     about: 'Sobre',
@@ -43,23 +37,23 @@ export const ptBR = {
     open: 'Abrir',
   },
   footer: {
-    tagline: 'Consultas individuais de tarot, baralho cigano e cartomancia.',
+    tagline: 'Consultas individuais de tarot, baralho cigano, cartomancia, mapa astral e numerologia.',
     explore: 'Explorar',
     legal: 'Políticas',
     rights: 'Arcana Soul. Presença institucional em construção.',
     provisional:
-      'Biografia, depoimentos, preços, agenda e textos legais desta versão são provisórios.',
+      'Biografia, depoimentos, agenda e textos legais desta versão são provisórios.',
   },
   meta: {
-    homeTitle: 'Arcana Soul · Tarot, baralho cigano e cartomancia',
+    homeTitle: 'Arcana Soul · Tarot, mapa astral e numerologia',
     homeDescription:
-      'Consultas individuais de tarot, baralho cigano e cartomancia, online ou presenciais, para o Brasil e o exterior.',
+      'Consultas individuais de tarot, baralho cigano, cartomancia, mapa astral e numerologia, online ou presenciais, para o Brasil e o exterior.',
     aboutTitle: 'Sobre · Arcana Soul',
     aboutDescription:
       'Espaço provisório para a história, o método e a forma de atendimento da Arcana Soul.',
     servicesTitle: 'Serviços · Arcana Soul',
     servicesDescription:
-      'Catálogo de tarot, baralho cigano, cartomancia e leituras complementares, com duração e valores ilustrativos.',
+      'Catálogo de tarot, baralho cigano, cartomancia, mapa astral, numerologia e leituras complementares.',
     serviceTitle: '{service} · Arcana Soul',
     serviceDescription: '{summary}',
     bookingTitle: 'Agendamento demonstrativo · Arcana Soul',
@@ -79,20 +73,20 @@ export const ptBR = {
     eyebrow: 'Consultas individuais',
     title: 'Uma leitura calma',
     emphasis: 'para uma pergunta real.',
-    lede: 'Tarot, baralho cigano e cartomancia em atendimentos reservados, online ou presenciais, para clientes no Brasil e no exterior.',
+    lede: 'Tarot, baralho cigano, cartomancia, mapa astral e numerologia em atendimentos reservados, online ou presenciais, para clientes no Brasil e no exterior.',
     note: 'A leitura é um espaço de reflexão. Não substitui cuidado médico, jurídico ou financeiro e não promete resultado.',
     facts: ['Atendimento individual', 'Online e presencial', 'Brasil e exterior', 'Português e inglês'],
   },
   featured: {
     eyebrow: 'Leituras',
-    title: 'Três portas de entrada.',
-    lede: 'Os formatos mais curtos ficam no catálogo completo, com a mesma clareza de duração e modalidade.',
+    title: 'Cinco portas de entrada.',
+    lede: 'Tarot, baralho cigano, cartomancia, mapa astral e numerologia. Os formatos mais curtos ficam no catálogo completo.',
   },
   practice: {
     eyebrow: 'A prática',
     title: 'Escuta, símbolo e método.',
     paragraphs: [
-      'A Arcana Soul reúne três linguagens de leitura em consultas individuais. As cartas organizam a conversa. Elas não encerram uma sentença.',
+      'A Arcana Soul reúne cartas, mapa astral e numerologia em consultas individuais. Cada linguagem organiza a conversa. Nenhuma encerra uma sentença.',
       'O relato pessoal da profissional fica de fora até ser escrito por ela. Este site não inventa trajetória, certificação ou tempo de prática.',
     ],
     portraitPending: 'Retrato a publicar',
@@ -106,7 +100,7 @@ export const ptBR = {
     steps: [
       {
         title: 'Escolha a leitura',
-        text: 'Veja duração, modalidade e valor. Os preços estão cadastrados por moeda e, por enquanto, são ilustrativos.',
+        text: 'Veja a duração e a modalidade de cada leitura antes de seguir para o horário.',
       },
       {
         title: 'Indique um horário',
@@ -163,11 +157,6 @@ export const ptBR = {
           'Não necessariamente. A interface está em português e inglês. O idioma falado no atendimento será combinado quando a agenda real existir.',
       },
       {
-        question: 'Por que há mais de uma moeda?',
-        answer:
-          'Cada preço é cadastrado separadamente. O site não faz conversão cambial. Os valores atuais são ilustrativos e precisam ser confirmados antes da publicação.',
-      },
-      {
         question: 'A leitura garante um resultado?',
         answer:
           'Não. É uma prática interpretativa e reflexiva. Não há garantia de acerto, desfecho ou decisão correta.',
@@ -202,14 +191,14 @@ export const ptBR = {
       {
         heading: 'Método proposto',
         paragraphs: [
-          'A estrutura sugerida tem quatro momentos: definir a pergunta, escolher o sistema de leitura, percorrer as cartas e fechar com uma síntese conversada.',
+          'A estrutura sugerida tem quatro momentos: definir a pergunta, escolher a linguagem, percorrer o que ela mostra e fechar com uma síntese conversada.',
           'Esse roteiro é uma proposta editorial. Pode ser ajustado antes da publicação.',
         ],
       },
       {
         heading: 'Durante a sessão',
         paragraphs: [
-          'O tempo de cada serviço está no catálogo. Não é necessário conhecer as cartas. Vale chegar com um tema específico ou com uma pergunta ainda larga.',
+          'O tempo de cada serviço está no catálogo. Não é necessário conhecer as cartas, o mapa ou os números. Vale chegar com um tema específico ou com uma pergunta ainda larga.',
           'No online, um lugar silencioso e uma forma de anotar ajudam. O uso da câmera fica para a reserva real.',
         ],
       },
@@ -224,20 +213,24 @@ export const ptBR = {
   },
   services: {
     eyebrow: 'Serviços',
-    title: 'Três linguagens e dois formatos curtos.',
-    lede: 'Escolha pelo tema e pelo tempo. Cada ficha indica modalidade, duração e valores ilustrativos, cadastrados por moeda.',
-    notice: 'Valores ilustrativos. O site não converte câmbio e não confirma pagamento.',
+    title: 'Cartas, mapa astral e numerologia.',
+    lede: 'Escolha pelo tema e pelo tempo. Cada ficha indica modalidade e duração.',
+    notice: 'A reserva nesta versão continua demonstrativa. Nenhum horário fica confirmado.',
     filters: {
       all: 'Todas',
       tarot: 'Tarot',
       lenormand: 'Baralho cigano',
       cartomancy: 'Cartomancia',
+      astrology: 'Mapa astral',
+      numerology: 'Numerologia',
       complementary: 'Complementares',
     },
     categories: {
       tarot: 'Tarot',
       lenormand: 'Baralho cigano',
       cartomancy: 'Cartomancia',
+      astrology: 'Astrologia',
+      numerology: 'Numerologia',
       complementary: 'Complementar',
     },
     duration: 'Duração',
@@ -322,6 +315,36 @@ export const ptBR = {
         ],
         forWhom: 'Para uma dúvida pontual, não para uma decisão de alto risco.',
       },
+      natal: {
+        title: 'Mapa astral',
+        summary: 'Uma conversa sobre o mapa de nascimento, a partir da data, da hora e do lugar.',
+        description: [
+          'O mapa astral entra como uma linguagem de posições e aspectos. A sessão organiza temas da sua história e do momento atual, sem transformar o mapa em previsão fechada.',
+          'Para a leitura, você informa data, hora e cidade de nascimento. Se a hora for aproximada ou desconhecida, isso é dito no início e a conversa se ajusta a esse limite.',
+        ],
+        includes: [
+          'Coleta dos dados de nascimento',
+          'Leitura dos eixos principais no tempo indicado',
+          'Espaço para relacionar o mapa com a sua pergunta',
+          'Síntese final, sem relatório escrito automático',
+        ],
+        forWhom: 'Para quem quer olhar o mapa como símbolo e contexto, não como sentença.',
+      },
+      numerology: {
+        title: 'Numerologia',
+        summary: 'Uma leitura do nome e da data de nascimento como linguagem numérica.',
+        description: [
+          'A numerologia usa o nome e a data de nascimento para comentar ciclos, ênfases e um recorte da pergunta que você traz.',
+          'Os números organizam a conversa. Eles não medem destino nem garantem um caminho.',
+        ],
+        includes: [
+          'Nome completo e data de nascimento',
+          'Leitura dos números principais no tempo indicado',
+          'Conversa sobre o que faz sentido na sua pergunta',
+          'Síntese final, sem relatório escrito automático',
+        ],
+        forWhom: 'Para quem prefere uma linguagem numérica, ao lado das cartas ou do mapa.',
+      },
     },
   },
   modalities: {
@@ -358,7 +381,6 @@ export const ptBR = {
       email: 'E-mail',
       phone: 'Telefone',
       notes: 'Observações',
-      price: 'Valor ilustrativo',
     },
     emptyNotes: 'Nenhuma observação.',
     choose: 'Selecionar',
@@ -367,9 +389,8 @@ export const ptBR = {
     sending: 'Registrando demonstração…',
     successTitle: 'Fluxo concluído como demonstração',
     successBody:
-      'Nada foi gravado em uma agenda e nenhum valor foi cobrado. O protocolo abaixo é apenas uma referência visual.',
+      'Nada foi gravado em uma agenda. O protocolo abaixo é apenas uma referência visual.',
     protocol: 'Protocolo demonstrativo',
-    noPayment: 'Pagamento não realizado.',
     errors: {
       service: 'Escolha uma leitura.',
       modality: 'Escolha a modalidade.',
@@ -379,7 +400,6 @@ export const ptBR = {
       email: 'Informe um e-mail válido.',
       phone: 'Informe um telefone com pelo menos 8 dígitos.',
       notes: 'Use até 800 caracteres.',
-      price: 'Esta leitura não tem preço na moeda selecionada.',
       generic: 'A demonstração não foi concluída. Tente de novo.',
     },
     placeholders: {
@@ -519,7 +539,7 @@ export const ptBR = {
             heading: 'O que ainda não acontece',
             paragraphs: [
               'Não há banco de dados, pagamento, autenticação nem envio do formulário a um servidor enquanto a API não estiver configurada.',
-              'Preferências de idioma e moeda podem ficar salvas neste navegador, em armazenamento local, para não serem perdidas ao recarregar a página.',
+              'A preferência de idioma pode ficar salva neste navegador, em armazenamento local, para não ser perdida ao recarregar a página.',
             ],
           },
           {
@@ -533,13 +553,13 @@ export const ptBR = {
       },
       termos: {
         title: 'Termos de uso',
-        description: 'Rascunho sobre a natureza do site, das leituras e dos preços ilustrativos.',
+        description: 'Rascunho sobre a natureza do site e das leituras.',
         sections: [
           {
             heading: 'Natureza do site',
             paragraphs: [
               'A Arcana Soul apresenta uma prática de leituras individuais. O conteúdo institucional desta versão está em construção.',
-              'Nada aqui constitui oferta fechada enquanto os preços, a agenda e os textos legais não forem confirmados.',
+              'Nada aqui constitui oferta fechada enquanto a agenda e os textos legais não forem confirmados.',
             ],
           },
           {
@@ -550,9 +570,9 @@ export const ptBR = {
             ],
           },
           {
-            heading: 'Preços, agenda e propriedade dos textos',
+            heading: 'Agenda e propriedade dos textos',
             paragraphs: [
-              'Os valores exibidos são ilustrativos e independentes por moeda. A grade de horários é simulada.',
+              'A grade de horários desta versão é simulada.',
               'Os textos provisórios devem ser substituídos pelo material autoral e jurídico antes do lançamento.',
             ],
           },
@@ -571,7 +591,7 @@ export const ptBR = {
           {
             heading: 'Regra ainda em aberto',
             paragraphs: [
-              'A política real deve definir prazos, remarcação, faltas e eventual retenção de valor. Esses números não foram inventados aqui.',
+              'A política real deve definir prazos, remarcação e faltas. Essas regras não foram inventadas aqui.',
               'Quando existirem, precisam ser escritos com clareza e revisados juridicamente.',
             ],
           },

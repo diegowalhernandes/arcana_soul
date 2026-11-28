@@ -10,7 +10,7 @@ import { PageHeader } from '../components/ui/PageHeader.tsx'
 import { ProvisionalNotice } from '../components/ui/ProvisionalNotice.tsx'
 import { EmptyBlock, ErrorBlock, LoadingBlock } from '../components/ui/StateMessage.tsx'
 
-const FILTERS = ['all', 'tarot', 'lenormand', 'cartomancy', 'complementary'] as const
+const FILTERS = ['all', 'tarot', 'lenormand', 'cartomancy', 'astrology', 'numerology', 'complementary'] as const
 
 export function ServicesPage() {
   const { messages } = useI18n()
@@ -61,7 +61,6 @@ export function ServicesPage() {
             ))}
           </div>
         ) : null}
-        <p className="text-sm text-ink-soft">{messages.currency.independent}</p>
       </Container>
     </>
   )

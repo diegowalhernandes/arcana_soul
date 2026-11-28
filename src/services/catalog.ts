@@ -12,7 +12,7 @@ export interface CatalogPort {
 function isService(value: unknown): value is Service {
   if (!value || typeof value !== 'object') return false
   const record = value as Record<string, unknown>
-  return typeof record.id === 'string' && typeof record.slug === 'string' && Array.isArray(record.prices)
+  return typeof record.id === 'string' && typeof record.slug === 'string' && typeof record.durationMinutes === 'number'
 }
 
 export const catalogService: CatalogPort = {

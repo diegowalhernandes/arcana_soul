@@ -1,4 +1,4 @@
-import type { CurrencyCode, Modality } from './catalog.ts'
+import type { Modality } from './catalog.ts'
 
 export interface TimeSlot {
   time: string
@@ -19,8 +19,6 @@ export interface BookingInput {
   email: string
   phone: string
   notes: string
-  currency: CurrencyCode
-  amount: number
 }
 
 export interface BookingReceipt {
@@ -32,6 +30,4 @@ export interface BookingReceipt {
   time: string
   name: string
   email: string
-  currency: CurrencyCode
-  amount: number
 }
