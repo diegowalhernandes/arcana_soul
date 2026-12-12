@@ -362,18 +362,231 @@ const MAJORS: TarotCard[] = [
   ),
   major(
     4,
-    { name: 'O Imperador', keywords: ['limite', 'ordem', 'estrutura'], support: 'Serve para olhar regra, responsabilidade e o limite que segura um projeto.' },
-    { name: 'The Emperor', keywords: ['boundary', 'order', 'structure'], support: 'A lens for rule, responsibility, and the boundary that holds a project.' },
+    {
+      name: 'O Imperador',
+      keywords: ['ordem', 'autoridade', 'estrutura'],
+      support:
+        'O Imperador representa a ordem que sustenta uma vida: autoridade consciente, estrutura e a responsabilidade de proteger o que foi construído.',
+      dossier: {
+        keyword: 'Autoridade',
+        element: 'Fogo',
+        archetype: 'O Soberano',
+        theme: 'Ordem, proteção e estrutura.',
+        concept:
+          'O Imperador representa a ordem que sustenta uma vida: autoridade consciente, estrutura e a responsabilidade de proteger o que foi construído.',
+        symbols: [
+          { name: 'Trono de pedra', meaning: 'Estabilidade e base' },
+          { name: 'Coroa', meaning: 'Autoridade assumida' },
+          { name: 'Cetro', meaning: 'Direção e comando' },
+          { name: 'Mão firme', meaning: 'Decisão e constância' },
+          { name: 'Manto', meaning: 'Proteção do que está sob cuidado' },
+          { name: 'Montanhas', meaning: 'Limites e permanência' },
+          { name: 'Fortaleza', meaning: 'Ordem que foi construída' },
+        ],
+        upright: [
+          { area: 'Amor', text: 'Compromisso, proteção e relação com limites claros.' },
+          { area: 'Trabalho', text: 'Liderança, organização e decisões firmes.' },
+          { area: 'Espiritualidade', text: 'Disciplina interior e responsabilidade pelo próprio caminho.' },
+          { area: 'Vida pessoal', text: 'Estabilidade, autoconfiança e capacidade de sustentar o que importa.' },
+        ],
+        reversed: [
+          { area: 'Amor', text: 'Controle excessivo, rigidez ou distância afetiva.' },
+          { area: 'Trabalho', text: 'Autoritarismo, teimosia ou falta de estrutura.' },
+          { area: 'Espiritualidade', text: 'Poder usado sem consciência, ou dogma.' },
+          { area: 'Vida pessoal', text: 'Insegurança disfarçada de controle, ou dificuldade de assumir responsabilidade.' },
+        ],
+        message: 'Ordem não é rigidez. É a estrutura que protege o que você escolhe construir.',
+      },
+    },
+    {
+      name: 'The Emperor',
+      keywords: ['order', 'authority', 'structure'],
+      support:
+        'The Emperor stands for the order that holds a life: conscious authority, structure and the responsibility to protect what has been built.',
+      dossier: {
+        keyword: 'Authority',
+        element: 'Fire',
+        archetype: 'The Sovereign',
+        theme: 'Order, protection and structure.',
+        concept:
+          'The Emperor stands for the order that holds a life: conscious authority, structure and the responsibility to protect what has been built.',
+        symbols: [
+          { name: 'Stone throne', meaning: 'Stability and foundation' },
+          { name: 'Crown', meaning: 'Authority that has been assumed' },
+          { name: 'Scepter', meaning: 'Direction and command' },
+          { name: 'Firm hand', meaning: 'Decision and steadiness' },
+          { name: 'Cloak', meaning: 'Protection of what is in one’s care' },
+          { name: 'Mountains', meaning: 'Limits and permanence' },
+          { name: 'Fortress', meaning: 'Order that was built' },
+        ],
+        upright: [
+          { area: 'Love', text: 'Commitment, protection and a relationship with clear boundaries.' },
+          { area: 'Work', text: 'Leadership, organization and firm decisions.' },
+          { area: 'Spirituality', text: 'Inner discipline and responsibility for one’s own path.' },
+          { area: 'Personal life', text: 'Stability, self-confidence and the capacity to sustain what matters.' },
+        ],
+        reversed: [
+          { area: 'Love', text: 'Excessive control, rigidity or emotional distance.' },
+          { area: 'Work', text: 'Authoritarianism, stubbornness or a lack of structure.' },
+          { area: 'Spirituality', text: 'Power used without awareness, or dogma.' },
+          { area: 'Personal life', text: 'Insecurity disguised as control, or difficulty taking responsibility.' },
+        ],
+        message: 'Order is not rigidity. It is the structure that protects what you choose to build.',
+      },
+    },
+    '/tarot/o_imperador.png',
   ),
   major(
     5,
-    { name: 'O Hierofante', keywords: ['tradição', 'método', 'forma'], support: 'Nomeia um método aprendido ou uma forma que vem de uma tradição.' },
-    { name: 'The Hierophant', keywords: ['tradition', 'method', 'form'], support: 'Names a learned method, or a form that comes from a tradition.' },
+    {
+      name: 'O Hierofante',
+      keywords: ['tradição', 'ensino', 'sabedoria'],
+      support:
+        'O Hierofante representa a sabedoria que se transmite: a tradição, o ensino e o vínculo com um conhecimento que vem antes de nós.',
+      dossier: {
+        keyword: 'Tradição',
+        element: 'Terra',
+        archetype: 'O Mestre',
+        theme: 'Tradição, ensino e pertencimento.',
+        concept:
+          'O Hierofante representa a sabedoria que se transmite: a tradição, o ensino e o vínculo com um conhecimento que vem antes de nós.',
+        symbols: [
+          { name: 'Mão que ensina', meaning: 'O saber passado de uma pessoa a outra' },
+          { name: 'Livro aberto', meaning: 'Conhecimento compartilhado' },
+          { name: 'Lamparina', meaning: 'A luz que torna o estudo possível' },
+          { name: 'Incenso', meaning: 'Ritual e presença' },
+          { name: 'Cajado', meaning: 'Um caminho percorrido com guia' },
+          { name: 'Colunas', meaning: 'A tradição que sustenta' },
+          { name: 'Coroa', meaning: 'O ofício de quem guarda e ensina' },
+        ],
+        upright: [
+          { area: 'Amor', text: 'Compromisso, valores compartilhados e vínculo que se oficializa.' },
+          { area: 'Trabalho', text: 'Aprendizado, mentoria e método que organiza o ofício.' },
+          { area: 'Espiritualidade', text: 'Prática, ritual e busca de sentido dentro de uma tradição.' },
+          { area: 'Vida pessoal', text: 'Pertencimento, estudo e respeito ao que foi aprendido.' },
+        ],
+        reversed: [
+          { area: 'Amor', text: 'Convenção vazia, pressão externa ou falta de autenticidade.' },
+          { area: 'Trabalho', text: 'Dogma, rigidez de método ou autoridade que não ensina.' },
+          { area: 'Espiritualidade', text: 'Fé repetida sem escuta, ou recusa de toda orientação.' },
+          { area: 'Vida pessoal', text: 'Conformismo, ou isolamento de qualquer tradição.' },
+        ],
+        message: 'Nem todo caminho precisa ser inventado do zero. Há saber que chega quando você aceita aprender.',
+      },
+    },
+    {
+      name: 'The Hierophant',
+      keywords: ['tradition', 'teaching', 'wisdom'],
+      support:
+        'The Hierophant stands for wisdom that is passed on: tradition, teaching and a bond with knowledge that came before us.',
+      dossier: {
+        keyword: 'Tradition',
+        element: 'Earth',
+        archetype: 'The Teacher',
+        theme: 'Tradition, teaching and belonging.',
+        concept:
+          'The Hierophant stands for wisdom that is passed on: tradition, teaching and a bond with knowledge that came before us.',
+        symbols: [
+          { name: 'Teaching hand', meaning: 'Knowledge passed from one person to another' },
+          { name: 'Open book', meaning: 'Shared knowledge' },
+          { name: 'Oil lamp', meaning: 'The light that makes study possible' },
+          { name: 'Incense', meaning: 'Ritual and presence' },
+          { name: 'Staff', meaning: 'A path walked with a guide' },
+          { name: 'Columns', meaning: 'The tradition that holds' },
+          { name: 'Crown', meaning: 'The office of one who keeps and teaches' },
+        ],
+        upright: [
+          { area: 'Love', text: 'Commitment, shared values and a bond that is made formal.' },
+          { area: 'Work', text: 'Learning, mentorship and a method that organizes the craft.' },
+          { area: 'Spirituality', text: 'Practice, ritual and a search for meaning inside a tradition.' },
+          { area: 'Personal life', text: 'Belonging, study and respect for what was learned.' },
+        ],
+        reversed: [
+          { area: 'Love', text: 'Empty convention, outside pressure or a lack of authenticity.' },
+          { area: 'Work', text: 'Dogma, a rigid method, or authority that does not teach.' },
+          { area: 'Spirituality', text: 'Faith repeated without listening, or the refusal of every guide.' },
+          { area: 'Personal life', text: 'Conformity, or cutting oneself off from every tradition.' },
+        ],
+        message: 'Not every path has to be invented from nothing. Some knowledge arrives when you are willing to learn.',
+      },
+    },
+    '/tarot/o_hierofante.png',
   ),
   major(
     6,
-    { name: 'Os Enamorados', keywords: ['escolha', 'aliança', 'valor'], support: 'Recorta uma escolha entre caminhos e o valor que a orienta. Não decide um vínculo sozinha.' },
-    { name: 'The Lovers', keywords: ['choice', 'alliance', 'value'], support: 'Frames a choice between paths and the value that guides it. It does not decide a bond by itself.' },
+    {
+      name: 'Os Enamorados',
+      keywords: ['escolha', 'união', 'afinidade'],
+      support:
+        'Os Enamorados representam a escolha que nasce do encontro: a união de dois caminhos quando há afinidade, clareza e vontade de ambos.',
+      dossier: {
+        keyword: 'União',
+        element: 'Ar',
+        archetype: 'O Encontro',
+        theme: 'Escolha, união e afinidade.',
+        concept:
+          'Os Enamorados representam a escolha que nasce do encontro: a união de dois caminhos quando há afinidade, clareza e vontade de ambos.',
+        symbols: [
+          { name: 'Mãos unidas', meaning: 'O encontro que se escolhe' },
+          { name: 'Olhar face a face', meaning: 'Reconhecimento mútuo' },
+          { name: 'Lua crescente', meaning: 'O que ilumina a decisão' },
+          { name: 'Reflexo na água', meaning: 'Consciência do que se sente' },
+          { name: 'Caminho de pedras', meaning: 'O caminho assumido' },
+          { name: 'Flores brancas', meaning: 'Pureza de intenção' },
+          { name: 'Mantos', meaning: 'O que cada um traz de si' },
+        ],
+        upright: [
+          { area: 'Amor', text: 'Atração, diálogo e escolha consciente de estar junto.' },
+          { area: 'Trabalho', text: 'Parceria, alinhamento de valores e decisão compartilhada.' },
+          { area: 'Espiritualidade', text: 'Coerência entre o que se sente e o que se escolhe.' },
+          { area: 'Vida pessoal', text: 'Clareza de desejo, afinidade e compromisso com o próprio caminho.' },
+        ],
+        reversed: [
+          { area: 'Amor', text: 'Desacordo, hesitação ou vínculo sem verdade.' },
+          { area: 'Trabalho', text: 'Parceria desalinhada, escolha adiada ou conflito de valores.' },
+          { area: 'Espiritualidade', text: 'Confusão entre desejo e decisão.' },
+          { area: 'Vida pessoal', text: 'Indecisão, atração dispersa ou dificuldade de escolher.' },
+        ],
+        message: 'Uma união verdadeira começa numa escolha clara. Olhe para o que combina com você e decida com o coração acordado.',
+      },
+    },
+    {
+      name: 'The Lovers',
+      keywords: ['choice', 'union', 'affinity'],
+      support:
+        'The Lovers stand for the choice born of a meeting: the union of two paths when there is affinity, clarity and the will of both.',
+      dossier: {
+        keyword: 'Union',
+        element: 'Air',
+        archetype: 'The Meeting',
+        theme: 'Choice, union and affinity.',
+        concept:
+          'The Lovers stand for the choice born of a meeting: the union of two paths when there is affinity, clarity and the will of both.',
+        symbols: [
+          { name: 'Joined hands', meaning: 'The meeting that is chosen' },
+          { name: 'Face-to-face gaze', meaning: 'Mutual recognition' },
+          { name: 'Crescent moon', meaning: 'What illuminates the decision' },
+          { name: 'Reflection in the water', meaning: 'Awareness of what is felt' },
+          { name: 'Stone path', meaning: 'The way that is taken' },
+          { name: 'White flowers', meaning: 'Purity of intention' },
+          { name: 'Cloaks', meaning: 'What each person brings of themselves' },
+        ],
+        upright: [
+          { area: 'Love', text: 'Attraction, dialogue and a conscious choice to be together.' },
+          { area: 'Work', text: 'Partnership, aligned values and a shared decision.' },
+          { area: 'Spirituality', text: 'Coherence between what is felt and what is chosen.' },
+          { area: 'Personal life', text: 'Clarity of desire, affinity and commitment to one’s own path.' },
+        ],
+        reversed: [
+          { area: 'Love', text: 'Disagreement, hesitation or a bond without truth.' },
+          { area: 'Work', text: 'A misaligned partnership, a delayed choice or a conflict of values.' },
+          { area: 'Spirituality', text: 'Confusion between desire and decision.' },
+          { area: 'Personal life', text: 'Indecision, scattered attraction or difficulty choosing.' },
+        ],
+        message: 'A true union begins with a clear choice. Look at what fits you, and decide with your heart awake.',
+      },
+    },
+    '/tarot/os_enamorados.png',
   ),
   major(
     7,

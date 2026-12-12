@@ -1,6 +1,5 @@
 import { tarotCopy, type TarotCard, type TarotSuit } from '../../data/tarot.ts'
 import type { Locale } from '../../types/locale.ts'
-import { CardIllustration } from './CardIllustration.tsx'
 
 const ROMAN = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI']
 
@@ -28,6 +27,23 @@ function SuitMark({ suit }: { suit: TarotSuit | null }) {
   return <circle cx="16" cy="16" r="6" />
 }
 
+function PlaceholderMark() {
+  return (
+    <svg viewBox="0 0 100 150" className="h-full w-full" aria-hidden="true">
+      <g transform="translate(0 28)">
+        <path
+          d="M62 48c-12-8-28-2-32 12-4 16 6 30 22 32 8 1 16-1 22-6-10 8-26 6-34-4-10-12-6-30 8-38 6-3 10-2 14 4z"
+          fill="#9a7848"
+        />
+        <path
+          d="M50 22l1.6 4.8 5 .6-3.8 3.2 1.2 4.8L50 32.8 46 35.4l1.2-4.8-3.8-3.2 5-.6z"
+          fill="#5a2c48"
+        />
+      </g>
+    </svg>
+  )
+}
+
 export function TarotCardFace({ card, locale }: { card: TarotCard; locale: Locale }) {
   const copy = tarotCopy(card, locale)
   if (card.image) {
@@ -41,8 +57,8 @@ export function TarotCardFace({ card, locale }: { card: TarotCard; locale: Local
           <SuitMark suit={card.suit} />
         </svg>
       </span>
-      <span className="mt-1 min-h-0 flex-1 border border-line/80 bg-ivory">
-        <CardIllustration card={card} />
+      <span className="mt-1 flex min-h-0 flex-1 items-center justify-center border border-line/80 bg-ivory">
+        <PlaceholderMark />
       </span>
       <span className="line-clamp-2 px-1 pt-1.5 text-center font-serif text-sm leading-tight">{copy.name}</span>
     </span>
