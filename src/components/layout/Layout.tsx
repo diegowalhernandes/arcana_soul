@@ -16,7 +16,7 @@ function ScrollToTop() {
 export function Layout() {
   const { pathname } = useLocation()
   const { messages } = useI18n()
-  const reserveSpace = pathname !== '/agendamento' && pathname !== '/contato'
+  const reserveSpace = pathname !== '/agendamento' && pathname !== '/contato' && !pathname.startsWith('/tarot')
 
   return (
     <div className="flex min-h-svh flex-col">

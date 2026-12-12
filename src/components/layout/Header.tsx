@@ -11,6 +11,7 @@ import { LanguageSwitcher } from './Switchers.tsx'
 const LINKS = [
   { to: '/sobre', key: 'about' },
   { to: '/servicos', key: 'services' },
+  { to: '/tarot', key: 'tarot' },
   { to: '/blog', key: 'blog' },
   { to: '/contato', key: 'contact' },
 ] as const
@@ -18,6 +19,7 @@ const LINKS = [
 function isActive(pathname: string, to: string) {
   if (to === '/servicos') return pathname.startsWith('/servicos')
   if (to === '/blog') return pathname.startsWith('/blog')
+  if (to === '/tarot') return pathname.startsWith('/tarot')
   return pathname === to
 }
 
@@ -31,6 +33,7 @@ export function Header() {
   const buttonRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const solid = pathname !== '/' || scrolled || open
+  const onTarot = pathname.startsWith('/tarot')
   const tone = solid ? 'dark' : 'light'
 
   useLockBody(open)
@@ -118,9 +121,11 @@ export function Header() {
           <div className="hidden sm:block">
             <LanguageSwitcher tone={tone} />
           </div>
-          <Button to="/agendamento" variant={solid ? 'primary' : 'inverse'} className="hidden lg:inline-flex">
-            {messages.cta.book}
-          </Button>
+          {onTarot ? null : (
+            <Button to="/agendamento" variant={solid ? 'primary' : 'inverse'} className="hidden lg:inline-flex">
+              {messages.cta.book}
+            </Button>
+          )}
           <button
             ref={buttonRef}
             type="button"
@@ -155,9 +160,11 @@ export function Header() {
                 {messages.nav[link.key]}
               </Link>
             ))}
-            <Link to="/agendamento" className="border-b border-line py-3 font-serif text-4xl text-plum">
-              {messages.nav.booking}
-            </Link>
+            {onTarot ? null : (
+              <Link to="/agendamento" className="border-b border-line py-3 font-serif text-4xl text-plum">
+                {messages.nav.booking}
+              </Link>
+            )}
           </nav>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <LanguageSwitcher tone="dark" />

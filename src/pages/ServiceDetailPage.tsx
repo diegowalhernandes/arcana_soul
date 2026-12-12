@@ -70,6 +70,11 @@ export function ServiceDetailPage() {
               {copy?.summary ?? messages.services.missingCopy}
             </p>
             {service.id === 'natal' ? <NatalChartPanel serviceSlug={service.slug} /> : null}
+            {service.id === 'tarot' ? (
+              <Button to="/tarot" variant="secondary" className="mt-8">
+                {messages.tarotGuide.open}
+              </Button>
+            ) : null}
             <div className="mt-8 space-y-4 text-base leading-relaxed text-ink-soft sm:text-lg">
               {(copy?.description ?? [messages.services.missingCopy]).map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>

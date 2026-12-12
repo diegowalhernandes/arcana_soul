@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { policies } from '../../data/policies.ts'
 import { lookup } from '../../content/lookup.ts'
 import { useI18n } from '../../i18n/useI18n.ts'
@@ -7,6 +7,7 @@ import { Mark } from '../visual/Mark.tsx'
 const EXPLORE = [
   { to: '/sobre', key: 'about' },
   { to: '/servicos', key: 'services' },
+  { to: '/tarot', key: 'tarot' },
   { to: '/agendamento', key: 'booking' },
   { to: '/blog', key: 'blog' },
   { to: '/contato', key: 'contact' },
@@ -14,6 +15,8 @@ const EXPLORE = [
 
 export function Footer({ reserveSpace }: { reserveSpace: boolean }) {
   const { messages } = useI18n()
+  const { pathname } = useLocation()
+  const explore = pathname.startsWith('/tarot') ? EXPLORE.filter((item) => item.key !== 'booking') : EXPLORE
 
   return (
     <footer className={cnPadding(reserveSpace)}>
@@ -30,7 +33,7 @@ export function Footer({ reserveSpace }: { reserveSpace: boolean }) {
         <div>
           <p className="text-xs font-medium tracking-[0.18em] text-gold-soft uppercase">{messages.footer.explore}</p>
           <ul className="mt-4 space-y-2">
-            {EXPLORE.map((item) => (
+            {explore.map((item) => (
               <li key={item.to}>
                 <Link to={item.to} className="text-sm text-ivory/80 hover:text-ivory">
                   {messages.nav[item.key]}

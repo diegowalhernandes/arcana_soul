@@ -10,6 +10,8 @@ import { NotFoundPage } from '../pages/NotFoundPage.tsx'
 import { PolicyPage } from '../pages/PolicyPage.tsx'
 import { ServiceDetailPage } from '../pages/ServiceDetailPage.tsx'
 import { ServicesPage } from '../pages/ServicesPage.tsx'
+import { TarotCardPage } from '../pages/TarotCardPage.tsx'
+import { TarotGuidePage } from '../pages/TarotGuidePage.tsx'
 
 export function AppRoutes() {
   return (
@@ -19,6 +21,8 @@ export function AppRoutes() {
         <Route path="sobre" element={<AboutPage />} />
         <Route path="servicos" element={<ServicesPage />} />
         <Route path="servicos/:slug" element={<ServiceDetailPage />} />
+        <Route path="tarot" element={<TarotGuidePage />} />
+        <Route path="tarot/:cardId" element={<TarotCardPage />} />
         <Route path="agendamento" element={<BookingPage />} />
         <Route path="contato" element={<ContactPage />} />
         <Route path="blog" element={<BlogPage />} />
