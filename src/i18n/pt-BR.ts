@@ -17,6 +17,7 @@ export const ptBR = {
     contact: 'Contato',
     blog: 'Blog',
     tarot: 'Tarot',
+    chart: 'Mapa astral',
     openMenu: 'Abrir menu',
     closeMenu: 'Fechar menu',
     skip: 'Ir para o conteúdo',
@@ -174,8 +175,8 @@ export const ptBR = {
     ],
   },
   closing: {
-    title: 'Quando a pergunta já estiver clara, o horário vem depois.',
-    lede: 'Escolha uma leitura e percorra o agendamento demonstrativo. A reserva real será ligada à agenda e ao pagamento em uma próxima etapa.',
+    title: 'Comece por uma carta ou pelo mapa.',
+    lede: 'No tarot, uma leitura de três cartas. No mapa astral, as posições calculadas a partir do nascimento.',
   },
   about: {
     eyebrow: 'Sobre',

@@ -7,7 +7,6 @@ import { Longform } from '../components/ui/Longform.tsx'
 import { PageHeader } from '../components/ui/PageHeader.tsx'
 import { ProvisionalNotice } from '../components/ui/ProvisionalNotice.tsx'
 import { Portrait } from '../components/visual/Portrait.tsx'
-import { Button } from '../components/ui/Button.tsx'
 
 export function AboutPage() {
   const { messages } = useI18n()
@@ -24,7 +23,6 @@ export function AboutPage() {
         <div className="space-y-10">
           <ProvisionalNotice title={messages.flags.provisional}>{messages.about.notice}</ProvisionalNotice>
           <Longform sections={messages.about.sections} />
-          <Button to="/agendamento">{messages.cta.book}</Button>
         </div>
       </Container>
     </>

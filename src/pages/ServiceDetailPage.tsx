@@ -69,7 +69,7 @@ export function ServiceDetailPage() {
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">
               {copy?.summary ?? messages.services.missingCopy}
             </p>
-            {service.id === 'natal' ? <NatalChartPanel serviceSlug={service.slug} /> : null}
+            {service.id === 'natal' ? <NatalChartPanel /> : null}
             {service.id === 'tarot' ? (
               <Button to="/tarot" variant="secondary" className="mt-8">
                 {messages.tarotGuide.open}
@@ -110,10 +110,7 @@ export function ServiceDetailPage() {
                 <dd className="text-right">{service.modalities.map((item) => messages.modalities[item]).join(' · ')}</dd>
               </div>
             </dl>
-            <Button to={`/agendamento?servico=${service.slug}`} className="mt-6 w-full">
-              {messages.services.bookThis}
-            </Button>
-            <Link to="/servicos" className="mt-4 block text-center text-sm text-plum">
+            <Link to="/servicos" className="mt-6 block text-center text-sm text-plum">
               {messages.cta.allServices}
             </Link>
           </aside>

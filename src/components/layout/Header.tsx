@@ -5,22 +5,17 @@ import { cn } from '../../lib/cn.ts'
 import { useI18n } from '../../i18n/useI18n.ts'
 import { useLockBody } from '../../hooks/useLockBody.ts'
 import { Mark } from '../visual/Mark.tsx'
-import { Button } from '../ui/Button.tsx'
 import { LanguageSwitcher } from './Switchers.tsx'
 
 const LINKS = [
-  { to: '/sobre', key: 'about' },
-  { to: '/servicos', key: 'services' },
+  { to: '/', key: 'home' },
+  { to: '/servicos/mapa-astral', key: 'chart' },
   { to: '/tarot', key: 'tarot' },
-  { to: '/blog', key: 'blog' },
-  { to: '/contato', key: 'contact' },
 ] as const
 
 function isActive(pathname: string, to: string) {
-  if (to === '/servicos') return pathname.startsWith('/servicos')
-  if (to === '/blog') return pathname.startsWith('/blog')
-  if (to === '/tarot') return pathname.startsWith('/tarot')
-  return pathname === to
+  if (to === '/') return pathname === '/'
+  return pathname === to || pathname.startsWith(`${to}/`)
 }
 
 export function Header() {
@@ -33,7 +28,6 @@ export function Header() {
   const buttonRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const solid = pathname !== '/' || scrolled || open
-  const onTarot = pathname.startsWith('/tarot')
   const tone = solid ? 'dark' : 'light'
 
   useLockBody(open)
@@ -121,11 +115,6 @@ export function Header() {
           <div className="hidden sm:block">
             <LanguageSwitcher tone={tone} />
           </div>
-          {onTarot ? null : (
-            <Button to="/agendamento" variant={solid ? 'primary' : 'inverse'} className="hidden lg:inline-flex">
-              {messages.cta.book}
-            </Button>
-          )}
           <button
             ref={buttonRef}
             type="button"
@@ -160,11 +149,6 @@ export function Header() {
                 {messages.nav[link.key]}
               </Link>
             ))}
-            {onTarot ? null : (
-              <Link to="/agendamento" className="border-b border-line py-3 font-serif text-4xl text-plum">
-                {messages.nav.booking}
-              </Link>
-            )}
           </nav>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <LanguageSwitcher tone="dark" />

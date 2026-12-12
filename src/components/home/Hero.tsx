@@ -19,11 +19,11 @@ export function Hero() {
         </h1>
         <p className="mt-6 max-w-xl text-base leading-relaxed text-ivory/80 sm:text-lg">{messages.hero.lede}</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Button to="/agendamento" variant="inverse">
-            {messages.cta.book}
+          <Button to="/tarot" variant="inverse">
+            {messages.nav.tarot}
           </Button>
-          <Button to="/servicos" variant="secondary" className="text-ivory">
-            {messages.cta.viewServices}
+          <Button to="/servicos/mapa-astral" variant="secondary" className="text-ivory">
+            {messages.nav.chart}
           </Button>
         </div>
         <p className="mt-6 max-w-xl text-sm leading-relaxed text-ivory/60">{messages.hero.note}</p>

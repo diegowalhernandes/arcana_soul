@@ -1,25 +1,20 @@
-import { Link, useLocation } from 'react-router'
+import { Link } from 'react-router'
 import { policies } from '../../data/policies.ts'
 import { lookup } from '../../content/lookup.ts'
 import { useI18n } from '../../i18n/useI18n.ts'
 import { Mark } from '../visual/Mark.tsx'
 
 const EXPLORE = [
-  { to: '/sobre', key: 'about' },
-  { to: '/servicos', key: 'services' },
+  { to: '/', key: 'home' },
+  { to: '/servicos/mapa-astral', key: 'chart' },
   { to: '/tarot', key: 'tarot' },
-  { to: '/agendamento', key: 'booking' },
-  { to: '/blog', key: 'blog' },
-  { to: '/contato', key: 'contact' },
 ] as const
 
-export function Footer({ reserveSpace }: { reserveSpace: boolean }) {
+export function Footer() {
   const { messages } = useI18n()
-  const { pathname } = useLocation()
-  const explore = pathname.startsWith('/tarot') ? EXPLORE.filter((item) => item.key !== 'booking') : EXPLORE
 
   return (
-    <footer className={cnPadding(reserveSpace)}>
+    <footer className="bg-night text-ivory">
       <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="flex items-center gap-2 text-ivory">
@@ -33,7 +28,7 @@ export function Footer({ reserveSpace }: { reserveSpace: boolean }) {
         <div>
           <p className="text-xs font-medium tracking-[0.18em] text-gold-soft uppercase">{messages.footer.explore}</p>
           <ul className="mt-4 space-y-2">
-            {explore.map((item) => (
+            {EXPLORE.map((item) => (
               <li key={item.to}>
                 <Link to={item.to} className="text-sm text-ivory/80 hover:text-ivory">
                   {messages.nav[item.key]}
@@ -66,10 +61,4 @@ export function Footer({ reserveSpace }: { reserveSpace: boolean }) {
       </div>
     </footer>
   )
-}
-
-function cnPadding(reserveSpace: boolean) {
-  return reserveSpace
-    ? 'bg-night text-ivory pb-24 lg:pb-0'
-    : 'bg-night text-ivory'
 }

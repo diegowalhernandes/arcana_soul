@@ -55,7 +55,7 @@ function describedBy(id: string, error?: string, hint?: boolean) {
   return undefined
 }
 
-export function NatalChartPanel({ serviceSlug }: { serviceSlug: string }) {
+export function NatalChartPanel() {
   const { locale, messages } = useI18n()
   const copy = messages.natalChart
   const listId = useId()
@@ -319,7 +319,7 @@ export function NatalChartPanel({ serviceSlug }: { serviceSlug: string }) {
         </div>
       </form>
 
-      {ready ? <ChartResult ready={ready} resultRef={resultRef} serviceSlug={serviceSlug} /> : null}
+      {ready ? <ChartResult ready={ready} resultRef={resultRef} /> : null}
     </section>
   )
 }
@@ -327,11 +327,9 @@ export function NatalChartPanel({ serviceSlug }: { serviceSlug: string }) {
 function ChartResult({
   ready,
   resultRef,
-  serviceSlug,
 }: {
   ready: ReadyChart
   resultRef: RefObject<HTMLHeadingElement | null>
-  serviceSlug: string
 }) {
   const { locale, messages } = useI18n()
   const copy = messages.natalChart
@@ -423,9 +421,6 @@ function ChartResult({
               </ol>
             </>
           ) : null}
-          <Button to={`/agendamento?servico=${serviceSlug}`} variant="secondary" className="mt-8">
-            {messages.services.bookThis}
-          </Button>
         </div>
       </div>
     </div>

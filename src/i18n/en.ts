@@ -19,6 +19,7 @@ export const en: Messages = {
     contact: 'Contact',
     blog: 'Blog',
     tarot: 'Tarot',
+    chart: 'Natal chart',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     skip: 'Skip to content',
@@ -173,8 +174,8 @@ export const en: Messages = {
     ],
   },
   closing: {
-    title: 'Once the question is clear, the time can follow.',
-    lede: 'Choose a reading and walk through the demonstration booking. A real reservation will be tied to the calendar and to payment in a later step.',
+    title: 'Start with a card or with the chart.',
+    lede: 'In tarot, a reading of three cards. In the natal chart, positions calculated from the birth data.',
   },
   about: {
     eyebrow: 'About',
